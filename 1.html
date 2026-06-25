@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Struktur dan Fungsi Tubuh Makhluk Hidup (Bagian I) | IPA Kelas VIII — Novita, S.Pd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .back-nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .back-nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-nav a:hover {
+            color: #764ba2;
+            transform: translateX(-5px);
+        }
+        
+        .chapter-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .chapter-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .chapter-number {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2.2em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .chapter-desc {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .author-info {
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section-letter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+        }
+        
+        .content-section p {
+            margin-bottom: 20px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        .definition-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        
+        .definition-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .definition-box p {
+            color: #555;
+            margin: 0;
+        }
+        
+        .perspective-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .perspective-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid #667eea;
+        }
+        
+        .perspective-card h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .feature-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .feature-item h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .feature-item p {
+            color: #555;
+            margin: 0;
+            font-size: 0.95em;
+        }
+        
+        .quran-verse {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 25px 0;
+            border: 2px solid #667eea;
+        }
+        
+        .quran-verse p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .quran-verse .reference {
+            color: #667eea;
+            font-weight: 600;
+            font-style: normal;
+        }
+        
+        .video-placeholder {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 25px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-placeholder:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .video-placeholder::before {
+            content: '🎬 ';
+            font-size: 2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: top;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .key-concept {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        
+        .key-concept h4 {
+            color: #d68910;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .keywords {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .keywords h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .keyword-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .arabic-text {
+            text-align: center;
+            font-size: 1.3em;
+            color: #667eea;
+            margin: 20px 0;
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+        }
+        
+        .formative-test {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .formative-test h3 {
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+        
+        .formative-test p {
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        
+        .test-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .test-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .navigation-footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .nav-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .nav-link.next:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        footer .brand {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        footer p {
+            color: #7f8c8d;
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .perspective-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.6em;
+            }
+            
+            .content-section {
+                padding: 25px 20px;
+            }
+            
+            .comparison-table {
+                font-size: 0.9em;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="back-nav">
+            <a href="index.html">
+                <span>←</span>
+                <span>Daftar Isi</span>
+            </a>
+        </nav>
+        
+        <header class="chapter-header">
+            <div class="chapter-badge">N · NOVITA</div>
+            <div class="chapter-number">Bab 1 dari 4</div>
+            <h1>Bab 01 · Pengantar</h1>
+            <h1>Struktur dan Fungsi Tubuh Makhluk Hidup (Bagian I)</h1>
+            <p class="chapter-desc">
+                Sistem Pencernaan dan Peredaran Darah — Memahami bagaimana tubuh mengolah makanan menjadi energi dan mendistribusikannya ke seluruh sel, sebuah tanda kehalusan desain Sang Maha Pencipta dalam setiap makhluk hidup.
+            </p>
+            <div class="author-info">
+                <strong>Novita, S.Pd.</strong> · Jurusan IPA · MTsN 6 Agam
+            </div>
+        </header>
+        
+        <section class="content-section">
+            <div class="section-header">
+                <div class="section-letter">A</div>
+                <h2 class="section-title">Makanan dan Nutrisi</h2>
+            </div>
+            
+            <p>
+                Makanan dan nutrisi merupakan kebutuhan dasar setiap makhluk hidup untuk bertahan hidup, tumbuh, dan berkembang. Tanpa asupan nutrisi yang tepat, tubuh tidak dapat menjalankan fungsi-fungsi vitalnya. Dalam perspektif sains modern, nutrisi dipahami sebagai zat-zat yang diperlukan tubuh untuk menghasilkan energi, membangun dan memperbaiki jaringan, serta mengatur proses-proses biologis.
+            </p>
+            
+            <p>
+                Dalam pandangan Islam, makanan adalah nikmat dan amanah dari Allah SWT yang harus disyukuri dan dikonsumsi dengan cara yang halal dan baik. Allah berfirman yang artinya: "Wahai manusia! Makanlah dari (makanan) yang halal dan baik yang terdapat di bumi" (QS. Al-Baqarah: 168). Setiap zat gizi yang terkandung dalam makanan adalah bentuk rahmat Allah yang patut kita syukuri.
+            </p>
+            
+            <div class="definition-box">
+                <h4>📌 Definisi</h4>
+                <p><strong>Nutrisi</strong> adalah zat-zat yang diperoleh dari makanan yang digunakan tubuh untuk pertumbuhan, pemeliharaan, perbaikan jaringan, dan produksi energi. Nutrisi meliputi karbohidrat, protein, lemak, vitamin, mineral, dan air.</p>
+            </div>
+            
+            <div class="definition-box">
+                <h4>📌 Definisi</h4>
+                <p><strong>Makanan</strong> adalah bahan yang dikonsumsi oleh makhluk hidup yang mengandung nutrisi dan energi yang diperlukan untuk menjalankan fungsi kehidupan.</p>
+            </div>
+            
+            <div class="perspective-grid">
+                <div class="perspective-card">
+                    <h4>🔬 1 · Perspektif Umum</h4>
+                    <p><strong>Nutrisi dalam Kacamata Sains</strong><br>
+                    Sains modern mengklasifikasikan nutrisi menjadi makronutrien (karbohidrat, protein, lemak) dan mikronutrien (vitamin, mineral). Setiap nutrisi memiliki fungsi spesifik dalam metabolisme tubuh dan dipelajari melalui pendekatan biokimia dan fisiologi.</p>
+                </div>
+                
+                <div class="perspective-card">
+                    <h4>☪️ 2 · Perspektif Islam</h4>
+                    <p><strong>Makanan sebagai Ayat Kauniyah</strong><br>
+                    Islam memandang makanan sebagai ayat kauniyah — tanda kebesaran Allah yang terpapar di alam semesta. Keanekaragaman makanan dan kandungan gizinya adalah bukti nyata kasih sayang Allah kepada hamba-Nya yang patut ditadabburi.</p>
+                </div>
+            </div>
+            
+            <div class="video-placeholder">
+                🎬 Tampilkan Video: Makanan dan Nutrisi
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <div class="section-header">
+                <div class="section-letter">B</div>
+                <h2 class="section-title">Sistem Pencernaan</h2>
+            </div>
+            
+            <p>
+                Sistem pencernaan adalah serangkaian organ yang bekerja sama untuk memecah makanan menjadi molekul-molekul kecil yang dapat diserap dan digunakan oleh tubuh. Proses ini melibatkan mekanisme mekanik (pengunyahan, peristaltik) dan kimiawi (enzim pencernaan) yang kompleks. Dari mulut hingga anus, setiap organ memiliki peran spesifik dalam transformasi makanan menjadi sari-sari nutrisi.
+            </p>
+            
+            <p>
+                Dalam konteks biologi seluler, pencernaan adalah proses vital yang memastikan sel-sel tubuh mendapat pasokan glukosa, asam amino, asam lemak, vitamin, dan mineral yang diperlukan untuk metabolisme. Tanpa sistem pencernaan yang berfungsi optimal, tubuh akan mengalami malnutrisi dan gangguan kesehatan serius.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">👄</div>
+                    <h4>Mulut</h4>
+                    <p>Pencernaan mekanik (gigi) dan kimiawi (enzim amilase dalam air liur) dimulai di sini.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🫀</div>
+                    <h4>Lambung</h4>
+                    <p>Pencernaan protein oleh enzim pepsin dan HCl, serta pencampuran makanan menjadi kimus.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🌀</div>
+                    <h4>Usus Halus</h4>
+                    <p>Tempat penyerapan nutrisi utama dengan bantuan enzim pankreas dan empedu.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <h4>Usus Besar</h4>
+                    <p>Penyerapan air dan mineral, serta pembentukan feses oleh bakteri usus.</p>
+                </div>
+            </div>
+            
+            <div class="key-concept">
+                <h4>📌 Konsep Kunci</h4>
+                <p><strong>Pencernaan Mekanik vs Kimiawi:</strong> Pencernaan mekanik melibatkan penghancuran fisik makanan (mengunyah, meremas), sedangkan pencernaan kimiawi melibatkan enzim yang memecah molekul kompleks menjadi sederhana.</p>
+            </div>
+            
+            <div class="quran-verse">
+                <p>"Dan Dia (Allah) memberikan kepadamu segala yang kamu minta. Dan jika kamu menghitung nikmat Allah, niscaya kamu tidak akan mampu menghitungnya."</p>
+                <p class="reference">— QS. Ibrahim [14]: 34</p>
+            </div>
+            
+            <div class="video-placeholder">
+                🎬 Tampilkan Video: Sistem Pencernaan
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <div class="section-header">
+                <div class="section-letter">C</div>
+                <h2 class="section-title">Sistem Peredaran Darah</h2>
+            </div>
+            
+            <p>
+                Sistem peredaran darah adalah jaringan transportasi tubuh yang mengedarkan oksigen, nutrisi, hormon, dan zat-zat penting lainnya ke seluruh sel, sekaligus mengangkut zat sisa metabolisme untuk dibuang. Sistem ini terdiri dari jantung sebagai pompa, pembuluh darah sebagai saluran, dan darah sebagai medium transportasi.
+            </p>
+            
+            <p>
+                Dalam perspektif Islam, sistem peredaran darah yang kompleks dan presisi adalah bukti itqan (kesempurnaan) ciptaan Allah. Jantung yang berdetak tanpa henti sejak dalam kandungan hingga akhir hayat adalah tanda kekuasaan Allah yang patut direnungkan. Setiap tetes darah yang mengalir membawa keberkahan dan kehidupan.
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">❤️</div>
+                    <h4>Jantung</h4>
+                    <p>Pompa berotot dengan 4 ruang (2 serambi, 2 bilik) yang memompa darah ke seluruh tubuh.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon"></div>
+                    <h4>Darah</h4>
+                    <p>Terdiri dari plasma, sel darah merah (eritrosit), sel darah putih (leukosit), dan trombosit.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔵</div>
+                    <h4>Pembuluh Darah</h4>
+                    <p>Arteri (nadi), vena (balik), dan kapiler yang membentuk jaringan transportasi.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <h4>Sirkulasi</h4>
+                    <p>Sirkulasi pulmonal (paru-paru) dan sistemik (seluruh tubuh) yang bekerja simultan.</p>
+                </div>
+            </div>
+            
+            <div class="key-concept">
+                <h4>📌 Konsep Kunci</h4>
+                <p><strong>Sirkulasi Ganda:</strong> Darah melewati jantung dua kali dalam satu siklus lengkap — sekali ke paru-paru untuk pertukaran gas (sirkulasi pulmonal) dan sekali ke seluruh tubuh untuk distribusi nutrisi (sirkulasi sistemik).</p>
+            </div>
+            
+            <div class="quran-verse">
+                <p>"Dan Dialah yang menciptakan malam dan siang, matahari dan bulan. Masing-masing beredar dalam garis edarnya."</p>
+                <p class="reference">— QS. Al-Anbiya [21]: 33</p>
+            </div>
+            
+            <div class="video-placeholder">
+                🎬 Tampilkan Video: Sistem Peredaran Darah
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <div class="section-header">
+                <div class="section-letter">D</div>
+                <h2 class="section-title">Integrasi Sistem Pencernaan dan Peredaran Darah</h2>
+            </div>
+            
+            <p>
+                Sistem pencernaan dan peredaran darah bekerja secara terintegrasi dalam sebuah simfoni biologis yang menakjubkan. Nutrisi yang diserap di usus halus langsung masuk ke pembuluh darah kapiler vili usus, kemudian dialirkan ke hati untuk diproses lebih lanjut sebelum diedarkan ke seluruh tubuh. Tanpa koordinasi sempurna antara kedua sistem ini, tubuh tidak dapat berfungsi optimal.
+            </p>
+            
+            <p>
+                Integrasi ini mencerminkan konsep tauhid dalam kesatuan sistem biologis — setiap organ dan sistem saling bergantung dan melengkapi. Inilah bukti bahwa kehidupan adalah sistem yang diatur dengan mizan (keseimbangan) yang sempurna oleh Sang Pencipta.
+            </p>
+            
+            <div class="video-placeholder">
+                🎬 Tampilkan Video: Integrasi Sistem
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <div class="section-header">
+                <div class="section-letter">E</div>
+                <h2 class="section-title">Perbandingan Perspektif Umum dan Islam</h2>
+            </div>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspek</th>
+                        <th>Perspektif Umum (Sains)</th>
+                        <th>Perspektif Islam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Sumber Asal</strong></td>
+                        <td>Hasil evolusi biologis melalui seleksi alam</td>
+                        <td>Ciptaan Allah yang dirancang dengan itqan (kesempurnaan)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tujuan Fungsi</strong></td>
+                        <td>Mempertahankan homeostasis dan kelangsungan hidup organisme</td>
+                        <td>Menjalankan sunnatullah dalam menjaga kehidupan sebagai amanah</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dasar Kajian</strong></td>
+                        <td>Empiris, eksperimental, terukur secara kuantitatif</td>
+                        <td>Empiris + tadabbur ayat kauniyah sebagai tanda kebesaran Allah</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kompleksitas</strong></td>
+                        <td>Dijelaskan melalui prinsip biokimia dan fisiologi</td>
+                        <td>Cerminan qudrah dan iradah Allah dalam penciptaan</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pendekatan Etis</strong></td>
+                        <td>Netral secara nilai, tergantung aplikasi</td>
+                        <td>Terikat nilai tauhid, kemaslahatan, dan larangan mudharat</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tujuan Akhir</strong></td>
+                        <td>Pengetahuan dan aplikasi teknologi kesehatan</td>
+                        <td>Mengenal Allah (ma'rifatullah) dan menjalankan tugas kekhalifahan</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="video-placeholder">
+                🎬 Tampilkan Video: Perbandingan Perspektif
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <div class="section-header">
+                <div class="section-letter">F</div>
+                <h2 class="section-title">Urgensi Mempelajari Sistem Pencernaan dan Peredaran Darah</h2>
+            </div>
+            
+            <p>
+                Di era modern dengan berbagai tantangan kesehatan seperti obesitas, diabetes, penyakit jantung, dan gangguan pencernaan, pemahaman tentang sistem pencernaan dan peredaran darah menjadi sangat penting. Berikut adalah beberapa alasan strategis mengapa materi ini penting dipelajari:
+            </p>
+            
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🏥</div>
+                    <h4>Kesehatan Pribadi</h4>
+                    <p>Memahami cara menjaga kesehatan melalui pola makan seimbang dan gaya hidup sehat untuk mencegah penyakit degeneratif.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🔬</div>
+                    <h4>Dasar Ilmu Kedokteran</h4>
+                    <p>Fondasi untuk mempelajari bidang medis seperti gastroenterologi, kardiologi, dan gizi klinis di masa depan.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🍎</div>
+                    <h4>Edukasi Gizi</h4>
+                    <p>Membangun kesadaran pentingnya nutrisi seimbang sejak dini untuk generasi yang lebih sehat.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">🕌</div>
+                    <h4>Penguatan Iman</h4>
+                    <p>Mempelajari sistem tubuh adalah bentuk tadabbur ayat kauniyah yang meningkatkan keimanan kepada Allah.</p>
+                </div>
+            </div>
+            
+            <div class="video-placeholder">
+                🎬 Tampilkan Video: Urgensi Pembelajaran
+            </div>
+        </section>
+        
+        <div class="keywords">
+            <h3>◆ Kata Kunci Bab Ini</h3>
+            <div class="keyword-tags">
+                <span class="keyword-tag">Nutrisi</span>
+                <span class="keyword-tag">Makanan</span>
+                <span class="keyword-tag">Sistem Pencernaan</span>
+                <span class="keyword-tag">Sistem Peredaran Darah</span>
+                <span class="keyword-tag">Enzim Pencernaan</span>
+                <span class="keyword-tag">Jantung</span>
+                <span class="keyword-tag">Pembuluh Darah</span>
+                <span class="keyword-tag">Absorpsi</span>
+                <span class="keyword-tag">Metabolisme</span>
+                <span class="keyword-tag">Homeostasis</span>
+                <span class="keyword-tag">Ayat Kauniyah</span>
+            </div>
+            
+            <div class="arabic-text">
+                فَانظُرْ إِلَىٰ آثَارِ رَحْمَتِ اللَّهِ كَيْفَ يُحْيِي الْأَرْضَ بَعْدَ مَوْتِهَا
+            </div>
+            <p style="text-align: center; color: #667eea; font-style: italic;">
+                "Maka perhatikanlah آثار rahmat Allah bagaimana Dia menghidupkan bumi setelah matinya."<br>
+                <strong>— QS. Ar-Rum [30]: 50</strong>
+            </p>
+        </div>
+        
+        <div class="formative-test">
+            <h3>📝 Uji Pemahaman Anda</h3>
+            <p>Setelah mempelajari Bab 1, ukur pemahaman Anda melalui uji formatif yang telah disiapkan. Jawab 10 pertanyaan pilihan ganda dan esai singkat.</p>
+            <a href="uji-formatif-1.html" class="test-button">Ikuti Uji Formatif Bab 1 →</a>
+        </div>
+        
+        <nav class="navigation-footer">
+            <a href="index.html" class="nav-link">
+                <span>←</span>
+                <span>Kembali ke Daftar Isi</span>
+            </a>
+            <a href="2.html" class="nav-link next">
+                <span>Selanjutnya →</span>
+                <span>Bab 2: Sistem Pernapasan dan Ekskresi</span>
+            </a>
+        </nav>
+        
+        <footer>
+            <div class="brand">N · NOVITA</div>
+            <p>© 2026 · Novita, S.Pd.</p>
+            <p>Jurusan IPA · MTsN 6 Agam · Hak Cipta Dilindungi Undang-Undang</p>
+            <p><a href="mailto:vitha04595@gmail.com">vitha04595@gmail.com</a></p>
+        </footer>
+    </div>
+    
+    <script>
+        // Video placeholder click handler
+        document.querySelectorAll('.video-placeholder').forEach(placeholder => {
+            placeholder.addEventListener('click', function() {
+                alert('Video pembelajaran akan segera tersedia.\nHubungi penulis untuk akses konten video lengkap.');
+            });
+        });
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

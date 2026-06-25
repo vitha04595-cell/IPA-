@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilmu Pengetahuan Alam (IPA) Kelas VIII — Novita, S.Pd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .author-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        .author-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .author-info p {
+            margin: 5px 0;
+            color: #555;
+        }
+        
+        .edition {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+        
+        .intro {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .intro p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .topics {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .topic-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+        
+        .chapters {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .chapters h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .chapters .subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .chapter-list {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .chapter-item {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chapter-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .chapter-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .chapter-item:hover::before {
+            opacity: 1;
+        }
+        
+        .chapter-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .chapter-item h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .chapter-item p {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .chapter-link {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .chapter-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .chapter-link::after {
+            content: '→';
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .chapter-link:hover::after {
+            transform: translateX(5px);
+        }
+        
+        .category {
+            display: inline-block;
+            background: #e8f4f8;
+            color: #3498db;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .category.evaluation {
+            background: #fff3cd;
+            color: #f39c12;
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        footer p {
+            color: #7f8c8d;
+            margin: 5px 0;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.5em;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .chapters {
+                padding: 25px 20px;
+            }
+            
+            .chapter-item {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="author-badge">N · NOVITA</div>
+            <h1>Ilmu Pengetahuan Alam (IPA) Kelas VIII</h1>
+            <p class="subtitle">Memahami Sistem Kehidupan dan Interaksi dalam Alam Semesta</p>
+            
+            <div class="author-info">
+                <p><strong>Penulis:</strong> Novita, S.Pd</p>
+                <p><strong>Sekolah:</strong> MTsN 6 Agam</p>
+                <p><strong>Email:</strong> vitha04595@gmail.com</p>
+                <span class="edition">Edisi 2026 · Kurikulum Merdeka</span>
+            </div>
+        </header>
+        
+        <section class="intro">
+            <p>Buku ini dirancang untuk membawa peserta didik menjelajahi keajaiban sistem kehidupan, dari tingkat sel hingga ekosistem. Setiap bab mengajak siswa untuk memahami, menghayati, dan mengapresiasi keteraturan alam ciptaan Allah SWT.</p>
+            <div class="topics">
+                <span class="topic-tag">Sistem Tubuh</span>
+                <span class="topic-tag">Metabolisme</span>
+                <span class="topic-tag">Ekosistem</span>
+                <span class="topic-tag">Bioteknologi</span>
+            </div>
+        </section>
+        
+        <div class="divider">✦ ❖ </div>
+        
+        <section class="chapters">
+            <h2>Daftar Isi</h2>
+            <p class="subtitle">Empat Bab Perjalanan Ilmiah</p>
+            
+            <div class="chapter-list">
+                <div class="chapter-item">
+                    <div class="chapter-number">01</div>
+                    <span class="category">Biologi Tubuh</span>
+                    <h3>Struktur dan Fungsi Tubuh Makhluk Hidup (Bagian I)</h3>
+                    <p><strong>Sistem Pencernaan dan Peredaran Darah</strong><br>
+                    Memahami proses makanan dan nutrisi, mekanisme sistem pencernaan dari mulut hingga usus, serta sistem peredaran darah yang mengangkut sari makanan dan oksigen ke seluruh tubuh.</p>
+                    <a href="1.html" target="_blank" class="chapter-link">Mulai Bab 1</a>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">02</div>
+                    <span class="category">Biologi Tubuh</span>
+                    <h3>Struktur dan Fungsi Tubuh Makhluk Hidup (Bagian II)</h3>
+                    <p><strong>Sistem Pernapasan dan Ekskresi</strong><br>
+                    Menjelajahi mekanisme pernapasan pada manusia dan hewan, proses pertukaran gas, serta sistem ekskresi yang menjaga keseimbangan tubuh melalui pembuangan zat sisa metabolisme.</p>
+                    <a href="2.html" target="_blank" class="chapter-link">Mulai Bab 2</a>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">03</div>
+                    <span class="category evaluation">Evaluasi</span>
+                    <h3>Ujian Tengah Semester (UTS)</h3>
+                    <p>Evaluasi komprehensif untuk mengukur pemahaman materi Sistem Pencernaan, Peredaran Darah, Pernapasan, dan Ekskresi. Menguji kemampuan analisis, penerapan konsep, dan pemecahan masalah.</p>
+                    <a href="3.html" target="_blank" class="chapter-link">Kerjakan UTS</a>
+                </div>
+                
+                <div class="chapter-item">
+                    <div class="chapter-number">04</div>
+                    <span class="category evaluation">Evaluasi Akhir</span>
+                    <h3>Ujian Akhir Semester (UAS)</h3>
+                    <p>Evaluasi menyeluruh seluruh materi semester ini. Menguji penguasaan kompetensi, kemampuan berpikir kritis, dan pemahaman holistik terhadap sistem kehidupan makhluk hidup.</p>
+                    <a href="4.html" target="_blank" class="chapter-link">Kerjakan UAS</a>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p><strong>N · NOVITA</strong></p>
+            <p>© 2026 Novita, S.Pd — MTsN 6 Agam</p>
+            <p>Crafted with dedication for young scientists</p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Tengah Semester (UTS) | IPA Kelas VIII — Novita, S.Pd</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .back-nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .back-nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .back-nav a:hover { color: #764ba2; transform: translateX(-5px); }
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        h1 { font-size: 1.8em; color: #2c3e50; margin-bottom: 10px; }
+        .subtitle { color: #7f8c8d; font-size: 1em; margin-bottom: 20px; }
+        .score-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .score-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid #667eea;
+        }
+        .score-card h3 { color: #667eea; font-size: 0.9em; margin-bottom: 8px; }
+        .score-card .score { font-size: 2em; font-weight: bold; color: #2c3e50; }
+        .score-card .total { color: #7f8c8d; font-size: 0.9em; }
+        .identity-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .identity-section h3 { color: #2c3e50; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #555; font-weight: 600; }
+        .form-group label .required { color: #e74c3c; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 1em;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #667eea; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .warning-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 5px solid #f39c12;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .warning-box p { color: #856404; margin: 5px 0; }
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .section-header {
+            display: flex; align-items: center; gap: 15px; margin-bottom: 25px;
+            padding-bottom: 15px; border-bottom: 3px solid #667eea;
+        }
+        .section-letter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; width: 45px; height: 45px; line-height: 45px;
+            text-align: center; border-radius: 50%; font-weight: bold; font-size: 1.3em; flex-shrink: 0;
+        }
+        .section-title h2 { color: #2c3e50; font-size: 1.4em; margin-bottom: 5px; }
+        .section-title p { color: #7f8c8d; font-size: 0.9em; }
+        .stimulus-box {
+            background: #eef2ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-style: italic;
+            color: #444;
+        }
+        .question {
+            margin-bottom: 25px; padding: 20px; background: #f8f9fa;
+            border-radius: 10px; border-left: 4px solid #667eea;
+        }
+        .question-number { font-weight: bold; color: #667eea; margin-bottom: 10px; font-size: 1.1em; }
+        .question-text { margin-bottom: 15px; line-height: 1.6; font-weight: 600; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option {
+            display: flex; align-items: flex-start; gap: 10px; padding: 12px;
+            background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;
+        }
+        .option:hover { background: #e9ecef; }
+        .option input { margin-top: 3px; cursor: pointer; }
+        .option label { cursor: pointer; flex: 1; line-height: 1.5; }
+        
+        /* Matching Section Styles */
+        .matching-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .matching-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 15px; background: white; border-radius: 8px; border: 1px solid #e9ecef;
+        }
+        .matching-item select {
+            width: 60%; padding: 10px; border: 2px solid #e9ecef; border-radius: 8px;
+        }
+        
+        .action-buttons { display: flex; gap: 15px; flex-wrap: wrap; margin: 30px 0; }
+        .btn {
+            padding: 15px 30px; border: none; border-radius: 30px; font-size: 1em; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5); }
+        .btn-secondary { background: white; color: #667eea; border: 2px solid #667eea; }
+        .btn-secondary:hover { background: #667eea; color: white; }
+        .btn-success { background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); color: white; }
+        
+        .results-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 30px; border-radius: 15px; margin: 30px 0;
+            text-align: center; display: none;
+        }
+        .results-section.show { display: block; }
+        .final-score { font-size: 4em; font-weight: bold; margin: 20px 0; }
+        .score-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0; }
+        .score-detail { background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 10px; }
+        .score-detail label { display: block; font-size: 0.9em; opacity: 0.9; margin-bottom: 5px; }
+        .score-detail .value { font-size: 1.5em; font-weight: bold; }
+        .student-info { background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; margin: 20px 0; text-align: left; }
+        .student-info p { margin: 5px 0; }
+        
+        .navigation-footer {
+            background: rgba(255, 255, 255, 0.95); padding: 25px 30px; border-radius: 15px;
+            margin: 30px 0; display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .nav-link {
+            color: #667eea; text-decoration: none; font-weight: 600;
+            display: flex; align-items: center; gap: 8px; padding: 10px 20px;
+            border-radius: 8px; background: #f8f9fa; transition: all 0.3s ease;
+        }
+        .nav-link:hover { background: #667eea; color: white; transform: translateY(-2px); }
+        .nav-link.next { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95); padding: 25px; border-radius: 15px;
+            text-align: center; margin-top: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        footer .brand { font-size: 1.3em; font-weight: 700; color: #667eea; margin-bottom: 10px; }
+        footer p { color: #7f8c8d; margin: 5px 0; font-size: 0.9em; }
+        footer a { color: #667eea; text-decoration: none; }
+        
+        @media (max-width: 768px) {
+            .form-row, .matching-container { grid-template-columns: 1fr; }
+            .score-overview { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="back-nav">
+            <a href="index.html"><span>←</span><span>Daftar Isi</span></a>
+        </nav>
+        
+        <header class="header">
+            <div class="badge">N · NOVITA</div>
+            <h1> Ujian Tengah Semester (UTS)</h1>
+            <p class="subtitle">Ilmu Pengetahuan Alam (IPA) Kelas VIII<br>Cakupan Materi: Bab 1 & Bab 2</p>
+            
+            <div class="score-overview">
+                <div class="score-card">
+                    <h3>🧠 Bagian A: PG HOTS</h3>
+                    <div class="score" id="score-pg">0</div>
+                    <div class="total">20 soal · skor 2/soal · total 40</div>
+                </div>
+                <div class="score-card">
+                    <h3>🔀 Bagian B: PG Kompleks</h3>
+                    <div class="score" id="score-pgk">0</div>
+                    <div class="total">10 soal · skor 2/soal · total 20</div>
+                </div>
+                <div class="score-card">
+                    <h3>✅❌ Bagian C: Benar/Salah</h3>
+                    <div class="score" id="score-bs">0</div>
+                    <div class="total">5 soal · skor 4/soal · total 20</div>
+                </div>
+                <div class="score-card">
+                    <h3>🔗 Bagian D: Menjodohkan</h3>
+                    <div class="score" id="score-match">0</div>
+                    <div class="total">5 soal · skor 4/soal · total 20</div>
+                </div>
+            </div>
+        </header>
+        
+        <section class="identity-section">
+            <h3>📋 Identitas Siswa</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label>NIS <span class="required">*</span></label>
+                    <input type="text" id="nis" placeholder="Masukkan NIS" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>📅 Tanggal Ujian</label>
+                    <input type="date" id="tanggal">
+                </div>
+                <div class="form-group">
+                    <label>Kelas <span class="required">*</span></label>
+                    <select id="kelas" required>
+                        <option value="">Pilih Kelas</option>
+                        <option value="VIII A">VIII A</option>
+                        <option value="VIII B">VIII B</option>
+                        <option value="VIII C">VIII C</option>
+                        <option value="VIII D">VIII D</option>
+                        <option value="VIII E">VIII E</option>
+                    </select>
+                </div>
+            </div>
+            <div class="warning-box">
+                <p><strong>⚠️ Petunjuk Pengerjaan:</strong></p>
+                <p>• Waktu pengerjaan: 90 Menit.</p>
+                <p>• <strong>Bagian A:</strong> Pilih satu jawaban paling tepat berdasarkan analisis stimulus.</p>
+                <p>• <strong>Bagian B:</strong> Pilih <em>lebih dari satu</em> jawaban yang benar (Centang semua yang sesuai).</p>
+                <p>• <strong>Bagian C:</strong> Tentukan apakah pernyataan Benar atau Salah.</p>
+                <p>• <strong>Bagian D:</strong> Pasangkan pernyataan di kiri dengan jawaban yang tepat di sebelah kanan.</p>
+            </div>
+        </section>
+        
+        <!-- BAGIAN A: PG HOTS -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-letter">A</div>
+                <div class="section-title">
+                    <h2>Pilihan Ganda HOTS (Higher Order Thinking Skills)</h2>
+                    <p>20 soal · Analisis Stimulus · skor 2 per soal</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="stimulus-box">Pak Budi mengalami nyeri hebat di perut kanan atas setelah mengonsumsi makanan tinggi lemak. Dokter mendiagnosis adanya penyumbatan pada saluran empedu akibat batu empedu.</div>
+                <div class="question-text">Berdasarkan kasus tersebut, proses pencernaan apa yang akan paling terganggu pada Pak Budi?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg1" value="A"><label>A. Pemecahan protein menjadi asam amino di lambung</label></div>
+                    <div class="option"><input type="radio" name="pg1" value="B"><label>B. Emulsifikasi lemak di usus halus</label></div>
+                    <div class="option"><input type="radio" name="pg1" value="C"><label>C. Penyerapan sari makanan di usus besar</label></div>
+                    <div class="option"><input type="radio" name="pg1" value="D"><label>D. Pencernaan mekanik karbohidrat di mulut</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="stimulus-box">Hasil tes darah Ani menunjukkan kadar hemoglobin (Hb) hanya 8 g/dL (normal: 12-16 g/dL). Ani sering merasa lelah dan sulit berkonsentrasi saat belajar.</div>
+                <div class="question-text">Hubungan paling tepat antara kondisi Ani dengan proses seluler adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg2" value="A"><label>A. Sel kekurangan glukosa untuk glikolisis</label></div>
+                    <div class="option"><input type="radio" name="pg2" value="B"><label>B. Suplai oksigen ke sel berkurang, menghambat respirasi seluler penghasil ATP</label></div>
+                    <div class="option"><input type="radio" name="pg2" value="C"><label>C. Kelebihan karbon dioksida meracuni sel saraf</label></div>
+                    <div class="option"><input type="radio" name="pg2" value="D"><label>D. Darah tidak mampu mengangkut sari makanan dari usus</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="stimulus-box">Saat makan sambil tertawa terbahak-bahak, Rina tiba-tiba tersedak dan batuk hebat. Tubuh Rina secara otomatis menolak makanan yang masuk.</div>
+                <div class="question-text">Struktur anatomi yang gagal menutup saluran napas sehingga menyebabkan Rina tersedak adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg3" value="A"><label>A. Pita suara di laring</label></div>
+                    <div class="option"><input type="radio" name="pg3" value="B"><label>B. Epiglotis di pangkal faring</label></div>
+                    <div class="option"><input type="radio" name="pg3" value="C"><label>C. Silia pada trakea</label></div>
+                    <div class="option"><input type="radio" name="pg3" value="D"><label>D. Otot diafragma</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="stimulus-box">Hasil uji urine Pak Joko menunjukkan adanya glukosa, padahal ia tidak mengonsumsi makanan manis berlebih sebelum tes. Dokter menduga ada kerusakan pada organ ekskresinya.</div>
+                <div class="question-text">Bagian nefron yang kemungkinan besar mengalami kerusakan sehingga gagal menyerap kembali glukosa adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg4" value="A"><label>A. Glomerolus</label></div>
+                    <div class="option"><input type="radio" name="pg4" value="B"><label>B. Tubulus Kontortus Proksimal</label></div>
+                    <div class="option"><input type="radio" name="pg4" value="C"><label>C. Lengkung Henle</label></div>
+                    <div class="option"><input type="radio" name="pg4" value="D"><label>D. Tubulus Kontortus Distal</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="stimulus-box">Para pendaki gunung yang mencapai ketinggian di atas 3.000 mdpl sering mengalami hipoksia. Tubuh mereka secara otomatis meningkatkan frekuensi napas dan denyut jantung.</div>
+                <div class="question-text">Faktor fisiologis utama yang memicu peningkatan frekuensi napas di dataran tinggi adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg5" value="A"><label>A. Suhu udara yang sangat dingin membekukan alveolus</label></div>
+                    <div class="option"><input type="radio" name="pg5" value="B"><label>B. Tekanan parsial oksigen di udara rendah, memicu kemoreseptor</label></div>
+                    <div class="option"><input type="radio" name="pg5" value="C"><label>C. Kadar karbon dioksida di pegunungan lebih tinggi dari di pantai</label></div>
+                    <div class="option"><input type="radio" name="pg5" value="D"><label>D. Paru-paru membesar secara permanen untuk menampung lebih banyak udara</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">6</div>
+                <div class="stimulus-box">Penderita gagal ginjal kronis harus menjalani cuci darah (hemodialisis) secara rutin. Mesin dialisis menyaring darah pasien menggunakan membran semipermeabel.</div>
+                <div class="question-text">Proses fisiologis di dalam nefron yang paling mirip dengan cara kerja mesin hemodialisis adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg6" value="A"><label>A. Augmentasi di tubulus distal</label></div>
+                    <div class="option"><input type="radio" name="pg6" value="B"><label>B. Filtrasi di glomerolus dan difusi di tubulus</label></div>
+                    <div class="option"><input type="radio" name="pg6" value="C"><label>C. Reabsorpsi glukosa di tubulus proksimal</label></div>
+                    <div class="option"><input type="radio" name="pg6" value="D"><label>D. Produksi hormon eritropoietin</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">7</div>
+                <div class="stimulus-box">Seorang atlet maraton memiliki denyut nadi istirahat sekitar 45-50 kali per menit, jauh lebih rendah dari orang normal (60-100 kali per menit), namun ia sangat bugar.</div>
+                <div class="question-text">Penjelasan fisiologis yang paling tepat untuk kondisi jantung atlet tersebut adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg7" value="A"><label>A. Jantungnya lebih kecil sehingga memompa lebih cepat</label></div>
+                    <div class="option"><input type="radio" name="pg7" value="B"><label>B. Volume sekuncup (stroke volume) besar, sehingga butuh lebih sedikit denyut untuk mengedarkan darah yang sama</label></div>
+                    <div class="option"><input type="radio" name="pg7" value="C"><label>C. Darah atlet mengandung lebih sedikit sel darah merah</label></div>
+                    <div class="option"><input type="radio" name="pg7" value="D"><label>D. Pembuluh daranya menyempit secara permanen</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">8</div>
+                <div class="stimulus-box">Keracunan Karbon Monoksida (CO) dari asap knalpot sangat mematikan. CO berikatan dengan hemoglobin 200-250 kali lebih kuat daripada oksigen.</div>
+                <div class="question-text">Dampak paling fatal dari keracunan CO pada tingkat seluler adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg8" value="A"><label>A. Sel darah putih hancur dan tubuh kehilangan imunitas</label></div>
+                    <div class="option"><input type="radio" name="pg8" value="B"><label>B. Hemoglobin tidak dapat mengangkut O2, menyebabkan asfiksia (mati lemas) seluler</label></div>
+                    <div class="option"><input type="radio" name="pg8" value="C"><label>C. Paru-paru dipenuhi cairan dan terjadi edema paru</label></div>
+                    <div class="option"><input type="radio" name="pg8" value="D"><label>D. Jantung berhenti berdetak karena racun langsung merusak otot jantung</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">9</div>
+                <div class="stimulus-box">Usus halus memiliki jonjot (vili) yang di permukaannya terdapat mikrovili. Struktur ini memperluas permukaan usus hingga ratusan kali lipat.</div>
+                <div class="question-text">Adaptasi struktural ini secara langsung berfungsi untuk...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg9" value="A"><label>A. Mempercepat gerakan peristaltik makanan</label></div>
+                    <div class="option"><input type="radio" name="pg9" value="B"><label>B. Memaksimalkan luas permukaan absorpsi sari makanan</label></div>
+                    <div class="option"><input type="radio" name="pg9" value="C"><label>C. Menghasilkan lebih banyak enzim pepsin</label></div>
+                    <div class="option"><input type="radio" name="pg9" value="D"><label>D. Membunuh bakteri patogen yang masuk bersama makanan</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">10</div>
+                <div class="stimulus-box">Saat berolahraga berat di cuaca panas, tubuh mengeluarkan banyak keringat. Setelah olahraga, volume urine yang dikeluarkan sangat sedikit dan berwarna kuning pekat.</div>
+                <div class="question-text">Mekanisme hormonal yang menyebabkan urine menjadi pekat dan sedikit adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg10" value="A"><label>A. Penurunan hormon ADH, sehingga reabsorpsi air di ginjal meningkat</label></div>
+                    <div class="option"><input type="radio" name="pg10" value="B"><label>B. Peningkatan hormon ADH, sehingga reabsorpsi air di tubulus kolektivus meningkat</label></div>
+                    <div class="option"><input type="radio" name="pg10" value="C"><label>C. Kerusakan glomerolus akibat dehidrasi</label></div>
+                    <div class="option"><input type="radio" name="pg10" value="D"><label>D. Ginjal berhenti memproduksi urine untuk menghemat air</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">11</div>
+                <div class="stimulus-box">Enzim pepsin di lambung bekerja memecah protein pada pH 2 (sangat asam). Ketika makanan masuk ke usus halus yang bersuasana basa (pH 8), pepsin berhenti bekerja.</div>
+                <div class="question-text">Fenomena ini menunjukkan bahwa...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg11" value="A"><label>A. Pepsin rusak permanen dan dibuang bersama feses</label></div>
+                    <div class="option"><input type="radio" name="pg11" value="B"><label>B. Enzim sangat spesifik dan hanya bekerja optimal pada pH tertentu (denaturasi)</label></div>
+                    <div class="option"><input type="radio" name="pg11" value="C"><label>C. Protein di usus halus tidak perlu dicerna lagi</label></div>
+                    <div class="option"><input type="radio" name="pg11" value="D"><label>D. Usus halus menghasilkan asam untuk mengaktifkan pepsin</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">12</div>
+                <div class="stimulus-box">Seorang pasien dengan golongan darah A menerima transfusi darah dari donor bergolongan darah B. Tak lama kemudian, pasien mengalami menggigil, demam, dan gagal ginjal.</div>
+                <div class="question-text">Reaksi biologis yang terjadi di dalam pembuluh darah pasien adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg12" value="A"><label>A. Antibodi anti-A pada donor menyerang sel darah pasien</label></div>
+                    <div class="option"><input type="radio" name="pg12" value="B"><label>B. Antibodi anti-B pada plasma pasien mengaglutinasi (menggumpalkan) sel darah merah donor</label></div>
+                    <div class="option"><input type="radio" name="pg12" value="C"><label>C. Sel darah putih pasien memakan sel darah merah donor secara berlebihan</label></div>
+                    <div class="option"><input type="radio" name="pg12" value="D"><label>D. Trombosit donor membeku di seluruh pembuluh darah pasien</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">13</div>
+                <div class="stimulus-box">Ikan menggunakan insang untuk bernapas di dalam air. Air mengalir melewati lembaran insang berlawanan arah dengan aliran darah di kapiler insang (sistem counter-current).</div>
+                <div class="question-text">Keunggulan sistem counter-current pada ikan dibandingkan sistem aliran searah adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg13" value="A"><label>A. Ikan bisa menelan air lebih banyak untuk pencernaan</label></div>
+                    <div class="option"><input type="radio" name="pg13" value="B"><label>B. Mempertahankan gradien konsentrasi O2, memungkinkan ekstraksi oksigen hingga 80-90%</label></div>
+                    <div class="option"><input type="radio" name="pg13" value="C"><label>C. Mencegah insang agar tidak kering saat ikan berenang cepat</label></div>
+                    <div class="option"><input type="radio" name="pg13" value="D"><label>D. Membuat darah ikan menjadi lebih hangat dari suhu air</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">14</div>
+                <div class="stimulus-box">Serangan asma sering dipicu oleh udara dingin, debu, atau alergen. Penderita asma mengalami sesak napas, terutama saat menghembuskan napas (ekspirasi).</div>
+                <div class="question-text">Kelainan fisiologis yang terjadi pada saluran pernapasan penderita asma saat serangan adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg14" value="A"><label>A. Alveolus pecah dan kehilangan elastisitas</label></div>
+                    <div class="option"><input type="radio" name="pg14" value="B"><label>B. Bronkiolus mengalami penyempitan (konstriksi) dan peradangan</label></div>
+                    <div class="option"><input type="radio" name="pg14" value="C"><label>C. Diafragma mengalami kelumpuhan total</label></div>
+                    <div class="option"><input type="radio" name="pg14" value="D"><label>D. Trakea tersumbat oleh lendir dari lambung</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">15</div>
+                <div class="stimulus-box">Hati adalah organ ekskresi dan metabolisme yang vital. Pada penderita sirosis hati (kerusakan hati akibat alkohol/virus), kadar amonia dalam darah meningkat drastis.</div>
+                <div class="question-text">Fungsi hati yang terganggu sehingga menyebabkan penumpukan amonia adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg15" value="A"><label>A. Menyimpan glikogen sebagai cadangan energi</label></div>
+                    <div class="option"><input type="radio" name="pg15" value="B"><label>B. Mengubah amonia yang toksik menjadi urea yang kurang toksik untuk dibuang ginjal</label></div>
+                    <div class="option"><input type="radio" name="pg15" value="C"><label>C. Memproduksi empedu untuk mencerna lemak</label></div>
+                    <div class="option"><input type="radio" name="pg15" value="D"><label>D. Menetralkan racun obat-obatan dalam darah</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">16</div>
+                <div class="stimulus-box">Pembuluh kapiler memiliki dinding yang sangat tipis (satu lapis sel endotel) dan diameter yang sangat kecil, bahkan lebih kecil dari sel darah merah.</div>
+                <div class="question-text">Adaptasi struktur kapiler ini secara langsung mendukung fungsinya untuk...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg16" value="A"><label>A. Menahan tekanan darah yang sangat tinggi dari jantung</label></div>
+                    <div class="option"><input type="radio" name="pg16" value="B"><label>B. Memfasilitasi pertukaran zat (O2, CO2, nutrisi) secara difusi dengan jaringan</label></div>
+                    <div class="option"><input type="radio" name="pg16" value="C"><label>C. Mencegah darah mengalir kembali ke jantung</label></div>
+                    <div class="option"><input type="radio" name="pg16" value="D"><label>D. Mengangkut darah dengan kecepatan sangat tinggi</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">17</div>
+                <div class="stimulus-box">Sistem peredaran limfatik (getah bening) berperan penting dalam sistem kekebalan tubuh dan transportasi lemak. Asam lemak dan gliserol hasil pencernaan diserap ke pembuluh limfe (pembuluh kil) di usus halus, bukan ke pembuluh darah.</div>
+                <div class="question-text">Alasan biologis mengapa lemak diserap melalui sistem limfatik adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg17" value="A"><label>A. Molekul lemak terlalu besar untuk menembus dinding kapiler darah, tetapi bisa masuk ke kapiler limfe yang lebih permeabel</label></div>
+                    <div class="option"><input type="radio" name="pg17" value="B"><label>B. Darah tidak mampu mengangkut molekul organik apapun</label></div>
+                    <div class="option"><input type="radio" name="pg17" value="C"><label>C. Lemak harus dicerna ulang oleh kelenjar getah bening sebelum masuk darah</label></div>
+                    <div class="option"><input type="radio" name="pg17" value="D"><label>D. Pembuluh darah di usus halus tersumbat oleh enzim lipase</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">18</div>
+                <div class="stimulus-box">Edema adalah kondisi pembengkakan jaringan akibat penumpukan cairan di ruang antarsel. Salah satu penyebab edema adalah kekurangan protein (albumin) dalam darah akibat gizi buruk.</div>
+                <div class="question-text">Hubungan antara kadar albumin darah rendah dengan edema dijelaskan oleh konsep...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg18" value="A"><label>A. Tekanan osmotik darah menurun, sehingga cairan tidak tertarik kembali ke kapiler</label></div>
+                    <div class="option"><input type="radio" name="pg18" value="B"><label>B. Jantung memompa terlalu kuat sehingga cairan keluar dari pembuluh</label></div>
+                    <div class="option"><input type="radio" name="pg18" value="C"><label>C. Ginjal gagal menyaring air dari darah</label></div>
+                    <div class="option"><input type="radio" name="pg18" value="D"><label>D. Sel-sel tubuh menyerap terlalu banyak garam dari darah</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">19</div>
+                <div class="stimulus-box">Saat kita menahan napas selama mungkin, pada akhirnya kita akan merasa sangat tidak nyaman dan "terpaksa" menarik napas. Dorongan utama untuk bernapas bukanlah karena kekurangan O2, melainkan karena...</div>
+                <div class="question-text">Faktor kimia utama yang memicu pusat pernapasan di medula oblongata untuk memaksa kita bernapas adalah...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg19" value="A"><label>A. Penurunan kadar glukosa dalam darah</label></div>
+                    <div class="option"><input type="radio" name="pg19" value="B"><label>B. Peningkatan kadar CO2 yang menurunkan pH darah (meningkatnya keasaman)</label></div>
+                    <div class="option"><input type="radio" name="pg19" value="C"><label>C. Peningkatan kadar O2 yang meracuni otak</label></div>
+                    <div class="option"><input type="radio" name="pg19" value="D"><label>D. Penurunan suhu tubuh secara drastis</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">20</div>
+                <div class="stimulus-box">Ginjal manusia memiliki jutaan nefron. Jika satu ginjal diangkat karena penyakit, ginjal yang tersisa akan membesar dan nefronnya bekerja lebih keras (hipertrofi kompensasi) untuk menyaring darah.</div>
+                <div class="question-text">Fenomena ini menunjukkan bahwa organ tubuh manusia memiliki kemampuan...</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="pg20" value="A"><label>A. Regenerasi sel total seperti pada cacing planaria</label></div>
+                    <div class="option"><input type="radio" name="pg20" value="B"><label>B. Adaptasi fungsional dan plastisitas untuk mempertahankan homeostasis</label></div>
+                    <div class="option"><input type="radio" name="pg20" value="C"><label>C. Menghasilkan ginjal baru dari sel punca dalam waktu singkat</label></div>
+                    <div class="option"><input type="radio" name="pg20" value="D"><label>D. Berhenti memproduksi urine untuk menghemat energi</label></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN B: PG KOMPLEKS -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-letter">B</div>
+                <div class="section-title">
+                    <h2>Pilihan Ganda Kompleks</h2>
+                    <p>10 soal · Pilih lebih dari satu jawaban benar · skor 2 per soal</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">Organ-organ berikut yang menghasilkan enzim untuk pencernaan kimiawi adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk1" value="A"><label>A. Lambung (menghasilkan pepsin)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk1" value="B"><label>B. Kerongkongan (esofagus)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk1" value="C"><label>C. Pankreas (menghasilkan tripsin, lipase)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk1" value="D"><label>D. Usus halus (menghasilkan maltase, sukrase)</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">Ciri-ciri pembuluh darah arteri (nadi) yang membedakannya dari vena adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk2" value="A"><label>A. Dinding tebal, kuat, dan elastis</label></div>
+                    <div class="option"><input type="checkbox" name="pgk2" value="B"><label>B. Memiliki banyak katup sepanjang pembuluh</label></div>
+                    <div class="option"><input type="checkbox" name="pgk2" value="C"><label>C. Mengalirkan darah keluar dari jantung</label></div>
+                    <div class="option"><input type="checkbox" name="pgk2" value="D"><label>D. Tekanan darah di dalamnya tinggi</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">Proses-proses yang terjadi di dalam usus halus adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk3" value="A"><label>A. Pencernaan kimiawi karbohidrat, protein, dan lemak</label></div>
+                    <div class="option"><input type="checkbox" name="pgk3" value="B"><label>B. Penyerapan (absorpsi) sari-sari makanan ke dalam darah</label></div>
+                    <div class="option"><input type="checkbox" name="pgk3" value="C"><label>C. Pembentukan feses dan penyerapan air secara massal</label></div>
+                    <div class="option"><input type="checkbox" name="pgk3" value="D"><label>D. Netralisasi kimus asam dari lambung oleh bikarbonat</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">Faktor-faktor yang dapat meningkatkan frekuensi pernapasan manusia adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk4" value="A"><label>A. Aktivitas fisik/olahraga yang meningkat</label></div>
+                    <div class="option"><input type="checkbox" name="pgk4" value="B"><label>B. Kadar CO2 dalam darah meningkat</label></div>
+                    <div class="option"><input type="checkbox" name="pgk4" value="C"><label>C. Tidur nyenyak di malam hari</label></div>
+                    <div class="option"><input type="checkbox" name="pgk4" value="D"><label>D. Berada di dataran tinggi dengan tekanan O2 rendah</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">Komponen-komponen yang terdapat di dalam plasma darah adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk5" value="A"><label>A. Air (sekitar 90%)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk5" value="B"><label>B. Protein (albumin, globulin, fibrinogen)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk5" value="C"><label>C. Sel darah merah (eritrosit)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk5" value="D"><label>D. Hormon dan sari makanan terlarut</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">6</div>
+                <div class="question-text">Fungsi hati yang berkaitan dengan sistem ekskresi dan metabolisme adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk6" value="A"><label>A. Mengubah amonia menjadi urea</label></div>
+                    <div class="option"><input type="checkbox" name="pgk6" value="B"><label>B. Memproduksi empedu untuk mengemulsi lemak</label></div>
+                    <div class="option"><input type="checkbox" name="pgk6" value="C"><label>C. Menyaring darah dari bakteri (sel Kupffer)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk6" value="D"><label>D. Menyerap sari makanan dari usus halus</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">7</div>
+                <div class="question-text">Penyakit atau gangguan yang menyerang sistem pernapasan manusia adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk7" value="A"><label>A. Asma (penyempitan bronkiolus)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk7" value="B"><label>B. TBC (infeksi bakteri Mycobacterium tuberculosis)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk7" value="C"><label>C. Nefritis (radang ginjal)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk7" value="D"><label>D. Pneumonia (radang alveolus)</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">8</div>
+                <div class="question-text">Peristiwa yang terjadi pada saat inspirasi (menarik napas) pernapasan perut adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk8" value="A"><label>A. Otot diafragma berkontraksi (mendatar)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk8" value="B"><label>B. Rongga dada membesar ke arah bawah</label></div>
+                    <div class="option"><input type="checkbox" name="pgk8" value="C"><label>C. Tekanan udara dalam paru-paru lebih kecil dari luar</label></div>
+                    <div class="option"><input type="checkbox" name="pgk8" value="D"><label>D. Otot antartulang rusuk relaksasi</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">9</div>
+                <div class="question-text">Zat-zat sisa metabolisme yang dikeluarkan oleh kulit melalui kelenjar keringat adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk9" value="A"><label>A. Air (H₂O)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk9" value="B"><label>B. Garam mineral (NaCl)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk9" value="C"><label>C. Karbon dioksida (CO₂)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk9" value="D"><label>D. Urea dalam jumlah kecil</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">10</div>
+                <div class="question-text">Adaptasi struktur alveolus yang mendukung efisiensi pertukaran gas adalah... (Pilih 3 jawaban benar)</div>
+                <div class="options">
+                    <div class="option"><input type="checkbox" name="pgk10" value="A"><label>A. Dinding sangat tipis (satu lapis sel)</label></div>
+                    <div class="option"><input type="checkbox" name="pgk10" value="B"><label>B. Permukaannya selalu lembap</label></div>
+                    <div class="option"><input type="checkbox" name="pgk10" value="C"><label>C. Dilapisi oleh tulang rawan yang kuat</label></div>
+                    <div class="option"><input type="checkbox" name="pgk10" value="D"><label>D. Diselubungi jaringan kapiler darah yang padat</label></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN C: BENAR/SALAH -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-letter">C</div>
+                <div class="section-title">
+                    <h2>Benar atau Salah</h2>
+                    <p>5 soal · skor 4 per soal</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">Arteri pulmonalis (nadi paru-paru) adalah satu-satunya arteri dalam sistem peredaran darah besar yang mengangkut darah kaya oksigen dari paru-paru ke serambi kiri jantung.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="bs1" value="B"><label>Benar</label></div>
+                    <div class="option"><input type="radio" name="bs1" value="S"><label>Salah</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">Pada proses reabsorpsi di tubulus kontortus proksimal, zat-zat yang masih berguna bagi tubuh seperti glukosa, asam amino, dan ion-ion tertentu diserap kembali ke dalam pembuluh darah.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="bs2" value="B"><label>Benar</label></div>
+                    <div class="option"><input type="radio" name="bs2" value="S"><label>Salah</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">Enzim ptialin (amilase) di dalam mulut bekerja menguraikan amilum menjadi maltosa, dan enzim ini akan bekerja semakin optimal ketika makanan masuk ke lingkungan lambung yang sangat asam (pH 2).</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="bs3" value="B"><label>Benar</label></div>
+                    <div class="option"><input type="radio" name="bs3" value="S"><label>Salah</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">Pertukaran gas oksigen dan karbon dioksida di alveolus paru-paru terjadi melalui mekanisme difusi sederhana, di mana gas berpindah dari area bertekanan parsial tinggi ke area bertekanan parsial rendah.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="bs4" value="B"><label>Benar</label></div>
+                    <div class="option"><input type="radio" name="bs4" value="S"><label>Salah</label></div>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">Hati menghasilkan cairan empedu yang disimpan di kantung empedu. Fungsi utama empedu adalah mencerna protein menjadi asam amino di usus halus.</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="bs5" value="B"><label>Benar</label></div>
+                    <div class="option"><input type="radio" name="bs5" value="S"><label>Salah</label></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN D: MENJODOHKAN -->
+        <section class="section">
+            <div class="section-header">
+                <div class="section-letter">D</div>
+                <div class="section-title">
+                    <h2>Menjodohkan</h2>
+                    <p>5 soal · Pasangkan istilah dengan fungsinya · skor 4 per soal</p>
+                </div>
+            </div>
+            
+            <div class="matching-container">
+                <div class="matching-item">
+                    <label><strong>1. Glomerolus</strong></label>
+                    <select id="match1">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Tempat pertukaran O₂ dan CO₂</option>
+                        <option value="B">Menyaring darah menghasilkan urine primer</option>
+                        <option value="C">Mencegah makanan masuk ke saluran napas</option>
+                        <option value="D">Membawa darah kaya O₂ dari paru-paru ke jantung</option>
+                        <option value="E">Tempat augmentasi dan pengaturan kadar garam</option>
+                    </select>
+                </div>
+                <div class="matching-item">
+                    <label><strong>2. Alveolus</strong></label>
+                    <select id="match2">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Tempat pertukaran O₂ dan CO₂</option>
+                        <option value="B">Menyaring darah menghasilkan urine primer</option>
+                        <option value="C">Mencegah makanan masuk ke saluran napas</option>
+                        <option value="D">Membawa darah kaya O₂ dari paru-paru ke jantung</option>
+                        <option value="E">Tempat augmentasi dan pengaturan kadar garam</option>
+                    </select>
+                </div>
+                <div class="matching-item">
+                    <label><strong>3. Vena Pulmonalis</strong></label>
+                    <select id="match3">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Tempat pertukaran O₂ dan CO₂</option>
+                        <option value="B">Menyaring darah menghasilkan urine primer</option>
+                        <option value="C">Mencegah makanan masuk ke saluran napas</option>
+                        <option value="D">Membawa darah kaya O₂ dari paru-paru ke jantung</option>
+                        <option value="E">Tempat augmentasi dan pengaturan kadar garam</option>
+                    </select>
+                </div>
+                <div class="matching-item">
+                    <label><strong>4. Tubulus Kontortus Distal</strong></label>
+                    <select id="match4">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Tempat pertukaran O₂ dan CO₂</option>
+                        <option value="B">Menyaring darah menghasilkan urine primer</option>
+                        <option value="C">Mencegah makanan masuk ke saluran napas</option>
+                        <option value="D">Membawa darah kaya O₂ dari paru-paru ke jantung</option>
+                        <option value="E">Tempat augmentasi dan pengaturan kadar garam</option>
+                    </select>
+                </div>
+                <div class="matching-item">
+                    <label><strong>5. Epiglotis</strong></label>
+                    <select id="match5">
+                        <option value="">-- Pilih Jawaban --</option>
+                        <option value="A">Tempat pertukaran O₂ dan CO₂</option>
+                        <option value="B">Menyaring darah menghasilkan urine primer</option>
+                        <option value="C">Mencegah makanan masuk ke saluran napas</option>
+                        <option value="D">Membawa darah kaya O₂ dari paru-paru ke jantung</option>
+                        <option value="E">Tempat augmentasi dan pengaturan kadar garam</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <div class="action-buttons">
+            <button type="button" class="btn btn-primary" onclick="submitTest()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+            <button type="button" class="btn btn-secondary" onclick="downloadScore()">📄 UNDUH SKOR (TXT)</button>
+            <button type="button" class="btn btn-success" onclick="resetTest()">🔄 MULAI ULANG</button>
+        </div>
+        
+        <section class="results-section" id="results">
+            <h2>🏆 Hasil Ujian Tengah Semester</h2>
+            <div class="final-score" id="final-score-display">— / 100</div>
+            
+            <div class="student-info" id="student-info-display">
+                <p><strong> Nama:</strong> <span id="result-nama">—</span></p>
+                <p><strong>🆔 NIS:</strong> <span id="result-nis">—</span></p>
+                <p><strong>📚 Kelas:</strong> <span id="result-kelas">—</span></p>
+                <p><strong>📅 Tanggal:</strong> <span id="result-tanggal">—</span></p>
+            </div>
+            
+            <div class="score-details">
+                <div class="score-detail"><label>🧠 Skor PG HOTS</label><div class="value" id="result-pg">0/40</div></div>
+                <div class="score-detail"><label>🔀 Skor PG Kompleks</label><div class="value" id="result-pgk">0/20</div></div>
+                <div class="score-detail"><label>✅❌ Skor Benar/Salah</label><div class="value" id="result-bs">0/20</div></div>
+                <div class="score-detail"><label>🔗 Skor Menjodohkan</label><div class="value" id="result-match">0/20</div></div>
+            </div>
+        </section>
+        
+        <nav class="navigation-footer">
+            <a href="2.html" class="nav-link"><span>← Sebelumnya</span><span>Bab 2: Sistem Pernapasan dan Ekskresi</span></a>
+            <a href="4.html" class="nav-link next"><span>Selanjutnya →</span><span>Bab 4: Ujian Akhir Semester</span></a>
+        </nav>
+        
+        <footer>
+            <div class="brand">N · NOVITA</div>
+            <p>© 2026 · Novita, S.Pd.</p>
+            <p>Jurusan IPA · MTsN 6 Agam · Hak Cipta Dilindungi Undang-Undang</p>
+            <p><a href="mailto:vitha04595@gmail.com">vitha04595@gmail.com</a></p>
+        </footer>
+    </div>
+    
+    <script>
+        document.getElementById('tanggal').valueAsDate = new Date();
+        
+        // Answer Keys
+        const keyPG = {
+            pg1: 'B', pg2: 'B', pg3: 'B', pg4: 'B', pg5: 'B',
+            pg6: 'B', pg7: 'B', pg8: 'B', pg9: 'B', pg10: 'B',
+            pg11: 'B', pg12: 'B', pg13: 'B', pg14: 'B', pg15: 'B',
+            pg16: 'B', pg17: 'A', pg18: 'A', pg19: 'B', pg20: 'B'
+        };
+        
+        const keyPGK = {
+            pgk1: ['A', 'C', 'D'],
+            pgk2: ['A', 'C', 'D'],
+            pgk3: ['A', 'B', 'D'],
+            pgk4: ['A', 'B', 'D'],
+            pgk5: ['A', 'B', 'D'],
+            pgk6: ['A', 'B', 'C'],
+            pgk7: ['A', 'B', 'D'],
+            pgk8: ['A', 'B', 'C'],
+            pgk9: ['A', 'B', 'D'],
+            pgk10: ['A', 'B', 'D']
+        };
+        
+        const keyBS = { bs1: 'S', bs2: 'B', bs3: 'S', bs4: 'B', bs5: 'S' };
+        const keyMatch = { match1: 'B', match2: 'A', match3: 'D', match4: 'E', match5: 'C' };
+        
+        function submitTest() {
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            const kelas = document.getElementById('kelas').value;
+            
+            if (!nama || !nis || !kelas) {
+                alert('⚠️ Harap lengkapi identitas siswa (Nama Lengkap, NIS, dan Kelas) sebelum mengirim!');
+                return;
+            }
+            
+            // Score PG (20 * 2 = 40)
+            let scorePG = 0;
+            for (let i = 1; i <= 20; i++) {
+                const selected = document.querySelector(`input[name="pg${i}"]:checked`);
+                if (selected && selected.value === keyPG[`pg${i}`]) scorePG += 2;
+            }
+            
+            // Score PGK (10 * 2 = 20)
+            let scorePGK = 0;
+            for (let i = 1; i <= 10; i++) {
+                const checked = Array.from(document.querySelectorAll(`input[name="pgk${i}"]:checked`)).map(cb => cb.value).sort();
+                const correct = [...keyPGK[`pgk${i}`]].sort();
+                if (JSON.stringify(checked) === JSON.stringify(correct)) scorePGK += 2;
+            }
+            
+            // Score B/S (5 * 4 = 20)
+            let scoreBS = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="bs${i}"]:checked`);
+                if (selected && selected.value === keyBS[`bs${i}`]) scoreBS += 4;
+            }
+            
+            // Score Matching (5 * 4 = 20)
+            let scoreMatch = 0;
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.getElementById(`match${i}`).value;
+                if (selected === keyMatch[`match${i}`]) scoreMatch += 4;
+            }
+            
+            const totalScore = scorePG + scorePGK + scoreBS + scoreMatch;
+            
+            document.getElementById('score-pg').textContent = scorePG;
+            document.getElementById('score-pgk').textContent = scorePGK;
+            document.getElementById('score-bs').textContent = scoreBS;
+            document.getElementById('score-match').textContent = scoreMatch;
+            
+            document.getElementById('result-nama').textContent = nama;
+            document.getElementById('result-nis').textContent = nis;
+            document.getElementById('result-kelas').textContent = kelas;
+            document.getElementById('result-tanggal').textContent = document.getElementById('tanggal').value;
+            document.getElementById('result-pg').textContent = `${scorePG}/40`;
+            document.getElementById('result-pgk').textContent = `${scorePGK}/20`;
+            document.getElementById('result-bs').textContent = `${scoreBS}/20`;
+            document.getElementById('result-match').textContent = `${scoreMatch}/20`;
+            document.getElementById('final-score-display').textContent = `${totalScore} / 100`;
+            
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            alert(`✅ UTS berhasil disubmit!\n\nSkor PG HOTS: ${scorePG}/40\nSkor PG Kompleks: ${scorePGK}/20\nSkor Benar/Salah: ${scoreBS}/20\nSkor Menjodohkan: ${scoreMatch}/20\n\nTotal Skor Akhir: ${totalScore}/100`);
+        }
+        
+        function downloadScore() {
+            const nama = document.getElementById('nama').value || '—';
+            const nis = document.getElementById('nis').value || '—';
+            const kelas = document.getElementById('kelas').value || '—';
+            const tanggal = document.getElementById('tanggal').value || new Date().toISOString().split('T')[0];
+            
+            const content = `
+HASIL UJIAN TENGAH SEMESTER (UTS)
+Ilmu Pengetahuan Alam (IPA) Kelas VIII
+Cakupan: Bab 1 & Bab 2
+========================================
+
+IDENTITAS SISWA:
+Nama    : ${nama}
+NIS     : ${nis}
+Kelas   : ${kelas}
+Tanggal : ${tanggal}
+
+HASIL PENILAIAN:
+Skor PG HOTS (A)       : ${document.getElementById('score-pg').textContent}/40
+Skor PG Kompleks (B)   : ${document.getElementById('score-pgk').textContent}/20
+Skor Benar/Salah (C)   : ${document.getElementById('score-bs').textContent}/20
+Skor Menjodohkan (D)   : ${document.getElementById('score-match').textContent}/20
+----------------------------------------
+TOTAL SKOR AKHIR       : ${document.getElementById('final-score-display').textContent}
+
+========================================
+Novita, S.Pd.
+MTsN 6 Agam
+${new Date().toLocaleString('id-ID')}
+`.trim();
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Skor_UTS_IPA_Kls8_${nis}_${nama.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function resetTest() {
+            if (confirm('🔄 Apakah Anda yakin ingin memulai ulang UTS? Semua jawaban akan dihapus.')) {
+                document.getElementById('nama').value = '';
+                document.getElementById('nis').value = '';
+                document.getElementById('tanggal').valueAsDate = new Date();
+                document.getElementById('kelas').value = '';
+                
+                for (let i = 1; i <= 20; i++) {
+                    document.querySelectorAll(`input[name="pg${i}"]`).forEach(r => r.checked = false);
+                }
+                for (let i = 1; i <= 10; i++) {
+                    document.querySelectorAll(`input[name="pgk${i}"]`).forEach(r => r.checked = false);
+                }
+                for (let i = 1; i <= 5; i++) {
+                    document.querySelectorAll(`input[name="bs${i}"]`).forEach(r => r.checked = false);
+                    document.getElementById(`match${i}`).value = '';
+                }
+                
+                ['score-pg', 'score-pgk', 'score-bs', 'score-match'].forEach(id => document.getElementById(id).textContent = '0');
+                document.getElementById('final-score-display').textContent = '— / 100';
+                document.getElementById('results').classList.remove('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>

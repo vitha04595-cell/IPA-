@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 1 | Sistem Pencernaan dan Peredaran Darah | IPA Kelas VIII — Novita, S.Pd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .back-nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .back-nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-nav a:hover {
+            color: #764ba2;
+            transform: translateX(-5px);
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        h1 {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+        
+        .score-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .score-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid #667eea;
+        }
+        
+        .score-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        
+        .score-card .score {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .score-card .total {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .identity-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .identity-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .form-group label .required {
+            color: #e74c3c;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 5px solid #f39c12;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .warning-box p {
+            color: #856404;
+            margin: 5px 0;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section-letter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+        
+        .section-title h2 {
+            color: #2c3e50;
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+        
+        .section-title p {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .question-text {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+        }
+        
+        .option input[type="radio"] {
+            margin-top: 3px;
+            cursor: pointer;
+        }
+        
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            line-height: 1.5;
+        }
+        
+        .essay-question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .essay-question .question-text {
+            margin-bottom: 15px;
+        }
+        
+        .essay-question textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        
+        .essay-question textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .word-count {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+        
+        .results-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .results-section.show {
+            display: block;
+        }
+        
+        .results-section h2 {
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .final-score {
+            font-size: 4em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .score-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .score-detail {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .score-detail label {
+            display: block;
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .score-detail .value {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .student-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .student-info p {
+            margin: 5px 0;
+        }
+        
+        .navigation-footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .nav-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .nav-link.next:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        footer .brand {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        footer p {
+            color: #7f8c8d;
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .score-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="back-nav">
+            <a href="1.html">
+                <span>←</span>
+                <span>Kembali ke Bab 1</span>
+            </a>
+        </nav>
+        
+        <header class="header">
+            <div class="badge">N · NOVITA</div>
+            <h1>📖 Uji Formatif · Bab 1</h1>
+            <p class="subtitle">Struktur dan Fungsi Tubuh Makhluk Hidup (Bagian I)<br>Sistem Pencernaan dan Peredaran Darah</p>
+            
+            <div class="score-overview">
+                <div class="score-card">
+                    <h3>📋 Bagian A: Pilihan Ganda</h3>
+                    <div class="score" id="pg-score">0</div>
+                    <div class="total">10 soal · skor 10/soal · total 100</div>
+                </div>
+                <div class="score-card">
+                    <h3>✍️ Bagian B: Essay</h3>
+                    <div class="score" id="essay-score">0</div>
+                    <div class="total">5 soal · skor 20/soal · total 100</div>
+                </div>
+                <div class="score-card">
+                    <h3>📊 Skor Akhir</h3>
+                    <div class="score" id="final-score">0</div>
+                    <div class="total">Rata-rata PG dan Essay</div>
+                </div>
+            </div>
+        </header>
+        
+        <section class="identity-section">
+            <h3>📋 Identitas Siswa</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label>NIS <span class="required">*</span></label>
+                    <input type="text" id="nis" placeholder="Masukkan NIS" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>📅 Tanggal Ujian</label>
+                    <input type="date" id="tanggal">
+                </div>
+                <div class="form-group">
+                    <label>Kelas <span class="required">*</span></label>
+                    <select id="kelas" required>
+                        <option value="">Pilih Kelas</option>
+                        <option value="VIII A">VIII A</option>
+                        <option value="VIII B">VIII B</option>
+                        <option value="VIII C">VIII C</option>
+                        <option value="VIII D">VIII D</option>
+                        <option value="VIII E">VIII E</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Mata Pelajaran</label>
+                    <input type="text" value="Ilmu Pengetahuan Alam (IPA)" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select id="semester">
+                        <option value="Semester 1 (Ganjil)">Semester 1 (Ganjil)</option>
+                        <option value="Semester 2 (Genap)">Semester 2 (Genap)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="warning-box">
+                <p><strong>⚠️ Perhatian:</strong></p>
+                <p>• Harap selesaikan semua 10 soal pilihan ganda dan 5 soal essay dengan teliti!</p>
+                <p>• Isi <strong>Nama Lengkap</strong> dan <strong>NIS</strong> terlebih dahulu sebelum mengerjakan.</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <div class="section-header">
+                <div class="section-letter">A</div>
+                <div class="section-title">
+                    <h2>Pilihan Ganda</h2>
+                    <p>10 soal · skor 10 per soal</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">Zat-zat makanan yang diperlukan tubuh dalam jumlah besar dan berfungsi sebagai sumber energi utama disebut...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1a" value="A">
+                        <label for="q1a">A. Mikronutrien</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1b" value="B">
+                        <label for="q1b">B. Makronutrien</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1c" value="C">
+                        <label for="q1c">C. Vitamin</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1d" value="D">
+                        <label for="q1d">D. Mineral</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">Enzim yang berfungsi memecah karbohidrat (amilum) menjadi maltosa di dalam mulut adalah...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2a" value="A">
+                        <label for="q2a">A. Pepsin</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2b" value="B">
+                        <label for="q2b">B. Lipase</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2c" value="C">
+                        <label for="q2c">C. Amilase</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" id="q2d" value="D">
+                        <label for="q2d">D. Tripsin</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">Organ pencernaan yang berfungsi sebagai tempat penyerapan sari-sari makanan (nutrisi) utama adalah...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3a" value="A">
+                        <label for="q3a">A. Lambung</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3b" value="B">
+                        <label for="q3b">B. Usus halus</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3c" value="C">
+                        <label for="q3c">C. Usus besar</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3d" value="D">
+                        <label for="q3d">D. Kerongkongan</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">Ruang jantung yang berfungsi memompa darah kaya oksigen ke seluruh tubuh adalah...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4a" value="A">
+                        <label for="q4a">A. Serambi kanan</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4b" value="B">
+                        <label for="q4b">B. Serambi kiri</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4c" value="C">
+                        <label for="q4c">C. Bilik kanan</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" id="q4d" value="D">
+                        <label for="q4d">D. Bilik kiri</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">Pembuluh darah yang mengalirkan darah keluar dari jantung disebut...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5a" value="A">
+                        <label for="q5a">A. Vena</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5b" value="B">
+                        <label for="q5b">B. Arteri</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5c" value="C">
+                        <label for="q5c">C. Kapiler</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" id="q5d" value="D">
+                        <label for="q5d">D. Venula</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">6</div>
+                <div class="question-text">Vitamin yang larut dalam lemak dan penting untuk pembekuan darah adalah...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6a" value="A">
+                        <label for="q6a">A. Vitamin A</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6b" value="B">
+                        <label for="q6b">B. Vitamin C</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6c" value="C">
+                        <label for="q6c">C. Vitamin D</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6d" value="D">
+                        <label for="q6d">D. Vitamin K</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">7</div>
+                <div class="question-text">Komponen darah yang berfungsi mengangkut oksigen ke seluruh tubuh adalah...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7a" value="A">
+                        <label for="q7a">A. Plasma darah</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7b" value="B">
+                        <label for="q7b">B. Sel darah merah (eritrosit)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7c" value="C">
+                        <label for="q7c">C. Sel darah putih (leukosit)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" id="q7d" value="D">
+                        <label for="q7d">D. Keping darah (trombosit)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">8</div>
+                <div class="question-text">Proses pencernaan mekanik dan kimiawi yang terjadi di lambung dibantu oleh enzim...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8a" value="A">
+                        <label for="q8a">A. Amilase dan lipase</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8b" value="B">
+                        <label for="q8b">B. Pepsin dan HCl</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8c" value="C">
+                        <label for="q8c">C. Tripsin dan erepsin</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" id="q8d" value="D">
+                        <label for="q8d">D. Maltase dan sukrase</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">9</div>
+                <div class="question-text">Dalam perspektif Islam, makanan yang halal dan baik (thayyib) bermakna...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9a" value="A">
+                        <label for="q9a">A. Makanan yang harganya murah</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9b" value="B">
+                        <label for="q9b">B. Makanan yang rasanya enak</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9c" value="C">
+                        <label for="q9c">C. Makanan yang sesuai syariat dan bergizi</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" id="q9d" value="D">
+                        <label for="q9d">D. Makanan yang mudah didapat</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">10</div>
+                <div class="question-text">Sirkulasi darah kecil (sirkulasi pulmonal) adalah peredaran darah dari...</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q10" id="q10a" value="A">
+                        <label for="q10a">A. Jantung ke seluruh tubuh dan kembali ke jantung</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" id="q10b" value="B">
+                        <label for="q10b">B. Jantung ke paru-paru dan kembali ke jantung</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" id="q10c" value="C">
+                        <label for="q10c">C. Paru-paru ke seluruh tubuh</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" id="q10d" value="D">
+                        <label for="q10d">D. Seluruh tubuh ke paru-paru</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <div class="section-header">
+                <div class="section-letter">B</div>
+                <div class="section-title">
+                    <h2>Essay</h2>
+                    <p>5 soal · skor 20 per soal</p>
+                </div>
+            </div>
+            
+            <div class="essay-question">
+                <div class="question-text"><strong>1.</strong> Jelaskan perbedaan antara pencernaan mekanik dan pencernaan kimiawi! Berikan contoh organ dan enzim yang terlibat dalam masing-masing proses!</div>
+                <textarea id="essay1" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count" id="count1">0 kata</div>
+            </div>
+            
+            <div class="essay-question">
+                <div class="question-text"><strong>2.</strong> Bagaimana perspektif Islam memandang makanan dan nutrisi? Hubungkan penjelasan Anda dengan konsep ayat kauniyah dan tanggung jawab menjaga kesehatan sebagai amanah, serta sertakan minimal satu dalil (Al-Qur'an/Hadis)!</div>
+                <textarea id="essay2" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count" id="count2">0 kata</div>
+            </div>
+            
+            <div class="essay-question">
+                <div class="question-text"><strong>3.</strong> Uraikan perjalanan makanan dari mulut hingga usus halus! Jelaskan proses pencernaan dan penyerapan yang terjadi di setiap organ serta enzim-enzim yang berperan!</div>
+                <textarea id="essay3" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count" id="count3">0 kata</div>
+            </div>
+            
+            <div class="essay-question">
+                <div class="question-text"><strong>4.</strong> Analisislah perbedaan mendasar antara pembuluh darah arteri dan vena! Jelaskan minimal 4 perbedaan dari segi struktur, fungsi, dan karakteristik darah yang dialirkan!</div>
+                <textarea id="essay4" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count" id="count4">0 kata</div>
+            </div>
+            
+            <div class="essay-question">
+                <div class="question-text"><strong>5.</strong> Jelaskan mengapa pemahaman tentang sistem pencernaan dan peredaran darah sangat penting di era modern! Hubungkan dengan minimal 3 contoh aplikasi dalam kehidupan sehari-hari (kesehatan, pencegahan penyakit, atau pola hidup sehat)!</div>
+                <textarea id="essay5" placeholder="Tulis jawaban Anda di sini..."></textarea>
+                <div class="word-count" id="count5">0 kata</div>
+            </div>
+        </section>
+        
+        <div class="action-buttons">
+            <button type="button" class="btn btn-primary" onclick="submitTest()">
+                ✉️ KIRIM JAWABAN & LIHAT HASIL
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="downloadPDF()">
+                📥 UNDUH PDF LENGKAP
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="downloadScore()">
+                📄 UNDUH SKOR (TXT)
+            </button>
+            <button type="button" class="btn btn-success" onclick="resetTest()">
+                🔄 MULAI ULANG
+            </button>
+        </div>
+        
+        <section class="results-section" id="results">
+            <h2>🏆 Hasil Uji Formatif</h2>
+            <div class="final-score" id="final-score-display">— / 100</div>
+            
+            <div class="student-info" id="student-info-display">
+                <p><strong>👤 Nama:</strong> <span id="result-nama">—</span></p>
+                <p><strong>🆔 NIS:</strong> <span id="result-nis">—</span></p>
+                <p><strong>📚 Kelas:</strong> <span id="result-kelas">—</span></p>
+                <p><strong>📅 Tanggal:</strong> <span id="result-tanggal">—</span></p>
+            </div>
+            
+            <div class="score-details">
+                <div class="score-detail">
+                    <label>📋 Skor PG</label>
+                    <div class="value" id="result-pg">0/100</div>
+                </div>
+                <div class="score-detail">
+                    <label>✍️ Skor Essay</label>
+                    <div class="value" id="result-essay">0/100</div>
+                </div>
+            </div>
+        </section>
+        
+        <nav class="navigation-footer">
+            <a href="1.html" class="nav-link">
+                <span>← Kembali</span>
+                <span>Bab 1: Sistem Pencernaan dan Peredaran Darah</span>
+            </a>
+            <a href="2.html" class="nav-link next">
+                <span>Selanjutnya →</span>
+                <span>Bab 2: Sistem Pernapasan dan Ekskresi</span>
+            </a>
+        </nav>
+        
+        <footer>
+            <div class="brand">N · NOVITA</div>
+            <p>© 2026 · Novita, S.Pd.</p>
+            <p>Jurusan IPA · MTsN 6 Agam · Hak Cipta Dilindungi Undang-Undang</p>
+            <p><a href="mailto:vitha04595@gmail.com">vitha04595@gmail.com</a></p>
+        </footer>
+    </div>
+    
+    <script>
+        // Set today's date as default
+        document.getElementById('tanggal').valueAsDate = new Date();
+        
+        // Word count for essays
+        const essays = ['essay1', 'essay2', 'essay3', 'essay4', 'essay5'];
+        essays.forEach((id, index) => {
+            document.getElementById(id).addEventListener('input', function() {
+                const wordCount = this.value.trim().split(/\s+/).filter(word => word.length > 0).length;
+                document.getElementById(`count${index + 1}`).textContent = `${wordCount} kata`;
+            });
+        });
+        
+        // Answer key for multiple choice
+        const answerKey = {
+            q1: 'B',
+            q2: 'C',
+            q3: 'B',
+            q4: 'D',
+            q5: 'B',
+            q6: 'D',
+            q7: 'B',
+            q8: 'B',
+            q9: 'C',
+            q10: 'B'
+        };
+        
+        function submitTest() {
+            // Validate identity
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            const kelas = document.getElementById('kelas').value;
+            
+            if (!nama || !nis || !kelas) {
+                alert('⚠️ Harap lengkapi identitas siswa (Nama Lengkap, NIS, dan Kelas) sebelum mengirim jawaban!');
+                return;
+            }
+            
+            // Calculate multiple choice score
+            let pgScore = 0;
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && selected.value === answerKey[`q${i}`]) {
+                    pgScore += 10;
+                }
+            }
+            
+            // Calculate essay score (self-assessment placeholder)
+            let essayScore = 0;
+            let essayCount = 0;
+            for (let i = 1; i <= 5; i++) {
+                const essayText = document.getElementById(`essay${i}`).value.trim();
+                if (essayText.length > 0) {
+                    essayCount++;
+                }
+            }
+            
+            // Essay scoring based on completion (teacher will grade)
+            essayScore = Math.round((essayCount / 5) * 100);
+            
+            // Calculate final score
+            const finalScore = Math.round((pgScore + essayScore) / 2);
+            
+            // Display results
+            document.getElementById('pg-score').textContent = pgScore;
+            document.getElementById('essay-score').textContent = essayScore;
+            document.getElementById('final-score').textContent = finalScore;
+            
+            document.getElementById('result-nama').textContent = nama;
+            document.getElementById('result-nis').textContent = nis;
+            document.getElementById('result-kelas').textContent = kelas;
+            document.getElementById('result-tanggal').textContent = document.getElementById('tanggal').value || new Date().toISOString().split('T')[0];
+            document.getElementById('result-pg').textContent = `${pgScore}/100`;
+            document.getElementById('result-essay').textContent = `${essayScore}/100`;
+            document.getElementById('final-score-display').textContent = `${finalScore} / 100`;
+            
+            document.getElementById('results').classList.add('show');
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            alert(`✅ Jawaban berhasil dikirim!\n\nSkor Pilihan Ganda: ${pgScore}/100\nSkor Essay: ${essayScore}/100\nSkor Akhir: ${finalScore}/100\n\nCatatan: Skor essay adalah penilaian awal. Guru akan menilai lebih detail.`);
+        }
+        
+        function downloadPDF() {
+            alert('📥 Fitur unduh PDF akan segera tersedia.\n\nUntuk saat ini, Anda dapat:\n1. Screenshot halaman hasil\n2. Print halaman sebagai PDF (Ctrl+P)\n3. Hubungi guru untuk versi PDF lengkap');
+        }
+        
+        function downloadScore() {
+            const nama = document.getElementById('nama').value || '—';
+            const nis = document.getElementById('nis').value || '—';
+            const kelas = document.getElementById('kelas').value || '—';
+            const tanggal = document.getElementById('tanggal').value || new Date().toISOString().split('T')[0];
+            const pgScore = document.getElementById('pg-score').textContent;
+            const essayScore = document.getElementById('essay-score').textContent;
+            const finalScore = document.getElementById('final-score').textContent;
+            
+            const content = `
+HASIL UJI FORMATIF BAB 1
+Sistem Pencernaan dan Peredaran Darah
+========================================
+
+IDENTITAS SISWA:
+Nama    : ${nama}
+NIS     : ${nis}
+Kelas   : ${kelas}
+Tanggal : ${tanggal}
+
+HASIL PENILAIAN:
+Skor Pilihan Ganda : ${pgScore}/100
+Skor Essay         : ${essayScore}/100
+Skor Akhir         : ${finalScore}/100
+
+JAWABAN ESSAY:
+${essays.map((id, i) => `
+Soal ${i + 1}:
+${document.getElementById(id).value || '(Belum dijawab)'}
+`).join('\n')}
+
+========================================
+Novita, S.Pd.
+MTsN 6 Agam
+${new Date().toLocaleString('id-ID')}
+`.trim();
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Skor_Uji_Formatif_Bab1_${nis}_${nama.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function resetTest() {
+            if (confirm('🔄 Apakah Anda yakin ingin memulai ulang uji formatif? Semua jawaban akan dihapus.')) {
+                // Reset identity
+                document.getElementById('nama').value = '';
+                document.getElementById('nis').value = '';
+                document.getElementById('tanggal').valueAsDate = new Date();
+                document.getElementById('kelas').value = '';
+                
+                // Reset multiple choice
+                for (let i = 1; i <= 10; i++) {
+                    const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                    radios.forEach(radio => radio.checked = false);
+                }
+                
+                // Reset essays
+                for (let i = 1; i <= 5; i++) {
+                    document.getElementById(`essay${i}`).value = '';
+                    document.getElementById(`count${i}`).textContent = '0 kata';
+                }
+                
+                // Reset scores
+                document.getElementById('pg-score').textContent = '0';
+                document.getElementById('essay-score').textContent = '0';
+                document.getElementById('final-score').textContent = '0';
+                
+                // Hide results
+                document.getElementById('results').classList.remove('show');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
